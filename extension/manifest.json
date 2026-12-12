@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "121",
+  "name": "Local Voice • Universal Beta",
+  "version": "0.2.0",
+  "options_page": "setup.html",
+  "description": "Live English dictation in text fields. Speech recognition runs on this device using the included Whisper models.",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "Start or finish dictation"
+  },
+  "commands": {
+    "dictate": {
+      "suggested_key": {
+        "default": "Alt+Shift+V",
+        "mac": "Alt+Shift+V"
+      },
+      "description": "Start or stop local dictation"
+    }
+  },
+  "permissions": [
+    "scripting",
+    "activeTab",
+    "offscreen",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; object-src 'none'; connect-src 'self'; base-uri 'none'"
+  },
+  "cross_origin_embedder_policy": {
+    "value": "require-corp"
+  },
+  "cross_origin_opener_policy": {
+    "value": "same-origin"
+  }
+}

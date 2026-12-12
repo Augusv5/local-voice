@@ -1,0 +1,41 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fc;color:#17233f;font:16px/1.55 system-ui,sans-serif}
+main{width:min(590px,93%);margin:clamp(20px,7vh,85px) auto}
+header,summary,.wave{display:flex;align-items:center}
+header{gap:10px;font-size:19px;font-weight:720;letter-spacing:-.6px;margin:0 3px 22px}
+header span,small{margin-left:auto;font-size:12px;letter-spacing:.2px;color:#516381;font-weight:550}
+header span{font-size:10px;letter-spacing:1.6px}
+section,details{background:white;border:1px solid #dfe6f2;border-radius:22px;box-shadow:0 8px 26px #243a6e07}
+section{text-align:center;padding:32px clamp(18px,5vw,44px) 25px}
+.wave{gap:5px;justify-content:center;height:58px}
+i{border-radius:8px;width:6px;background:#3258df;height:9px}
+i:nth-child(2),i:nth-child(10){height:20px}
+i:nth-child(3),i:nth-child(9){height:34px}
+i:nth-child(4),i:nth-child(8){height:23px}
+i:nth-child(5),i:nth-child(7){height:42px}
+i:nth-child(6){height:56px}
+.recording i{background:#bd3450}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.18;letter-spacing:-1.35px;margin:18px 0 12px}
+p{color:#51617b;margin:0 auto 23px;max-width:420px}
+button,input,textarea,select{font:inherit;accent-color:#3053d3}
+button{color:white;background:#2c50cf;border:0;border-radius:13px;font-weight:620;padding:13px 23px;cursor:pointer}
+button:hover{background:#213fa9}
+button:disabled{opacity:.63;cursor:progress}
+.recording #try{background:#b82947}
+:focus-visible{outline:3px solid #7d9efa;outline-offset:3px}
+#state,#status,details p,#result,footer{font-size:13px;color:#596780;margin:12px auto 0}
+#status{min-height:20px}
+#preview,textarea,select{display:block;width:100%;padding:12px;border:1px solid #c9d5ea;border-radius:10px;color:inherit;background:#f7f9ff;text-align:left;overflow-wrap:anywhere}
+#preview{min-height:86px;margin:0 0 16px}
+#preview:not(.filled){color:#61708e}
+select{font-size:14px}
+.tip{border-top:1px solid #e6ebf4;padding-top:20px;margin-top:24px;color:#43536f;font-size:14px;line-height:1.95}
+kbd{font:600 12px system-ui;white-space:nowrap;border:1px solid #d3ddef;border-bottom-width:2px;background:#f4f6fb;border-radius:5px;padding:3px 6px}
+details{margin-top:14px;padding:18px 22px;font-size:15px}
+summary{cursor:pointer;gap:8px;font-weight:620}
+summary:before{content:'+';color:#3155ca}
+details[open] summary:before{content:'−'}
+label{display:block;margin:16px 0 6px}
+details p{max-width:none;margin:5px 0 15px}
+#result{margin-left:10px}
+footer{padding:4px 12px;text-align:center}

@@ -1,0 +1,17 @@
+Bundled components used by Local Voice Universal Beta 0.2.0
+
+Transformers.js 3.8.1 (Apache 2.0, Transformers.txt)
+https://www.npmjs.com/package/@huggingface/transformers/v/3.8.1
+Browser files copied from dist. Includes ONNX Runtime Web
+1.22.0-dev.20250409-89f8206ba4 (MIT, ONNX-LICENSE, ONNX-ThirdPartyNotices.txt).
+https://github.com/microsoft/onnxruntime/tree/89f8206ba4
+
+Whisper English models by OpenAI (MIT, Whisper.txt)
+https://github.com/openai/whisper
+ONNX Community conversions and tokenizer files
+https://huggingface.co/onnx-community/whisper-tiny.en/tree/794207fec2761281fe63a23a94b7e9f53a4efbc1
+Tiny.en quantized encoder and merged decoder
+https://huggingface.co/onnx-community/whisper-base.en/tree/51eefc0af78b103839eda9e7e4f4186acc6517fe
+Base.en float32 and quantized encoders, quantized merged decoder
+
+These links identify sources only. Model and runtime files are loaded locally.

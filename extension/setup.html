@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Voice · Get started</title><link rel="stylesheet" href="setup.css">
+</head><body>
+<main>
+<header><img width="34" height="34" alt="" src="icon48.png">Local Voice <span>UNIVERSAL BETA</span></header>
+<section>
+<div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<h1 id="headline">Type with your voice</h1>
+<p id="intro">Allow microphone access to dictate in English. Speech recognition runs on this computer, even offline.</p>
+<button id="allow">Enable microphone</button>
+<p id="state" role="status">Choose Allow when Chrome asks.</p>
+<div id="ready" hidden>
+<div id="preview" tabindex="0" role="region" aria-label="Practice transcript">Try saying “Tomorrow I have a class at ten fifteen.”</div>
+<button id="try">Try dictation</button>
+<div id="status" role="status">The microphone is off.</div>
+</div>
+<div class="tip">On a website, click a text box and press <kbd id="shortcut">Alt + Shift + V</kbd> or click the blue Local Voice icon. Press <kbd>Enter</kbd> to finish.</div>
+</section>
+<details><summary>Preferences <small id="engine" role="status">Checking engine…</small></summary>
+<label for="mode">Speech recognition</label>
+<select id="mode">
+<option value="auto">Automatic · GPU when supported, otherwise fast CPU</option>
+<option value="fast">Fast · Tiny English on CPU</option>
+<option value="quality">Accuracy · Base English on CPU</option>
+</select>
+<label><input type="checkbox" id="punctuation" checked> Tidy punctuation and capitalization</label>
+<label><input type="checkbox" id="commands"> Turn “insert comma” and similar phrases into punctuation</label>
+<label for="names">Personal spellings</label>
+<textarea id="names" rows="3" maxlength="600" placeholder="IntelliJ&#10;bay root => Bayreuth" spellcheck="false"></textarea>
+<p>Enter one name or correction per line, up to 25 lines. These stay on this device.</p>
+<button id="save">Save preferences</button><span id="result" role="status"></span>
+</details>
+<footer>Audio stays on this device. Websites can read the words you insert, including live drafts. Local Voice keeps no recording or transcript history.</footer>
+</main><script src="words.js"></script><script src="setup.js"></script></body></html>
