@@ -1,0 +1,40 @@
+name: Package Local Voice
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: local-voice-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Augusv5/local-voice' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check JavaScript and assemble the offline extension
+        run: |
+          for script in extension/*.js; do node --input-type=module --check < "$script"; done
+          python3 build.py
+          cd dist
+          unzip -t LocalVoice-0.2.0.zip
+          sha256sum LocalVoice-0.2.0.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Publish the verified beta once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.2.0 dist/LocalVoice-0.2.0.zip dist/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --prerelease --title "Local Voice 0.2.0 · Universal Beta" \
+            --notes-file docs/release.md
